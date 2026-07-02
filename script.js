@@ -161,16 +161,37 @@
     });
   });
 
-  /* ---------- Highlight current open day ---------- */
+  /* ---------- Highlight today's row ONLY when actually open now ---------- */
   (function () {
     var hours = document.getElementById("hours");
     if (!hours) return;
-    var day = new Date().getDay(); // 0 Sun .. 6 Sat
-    // Row order in markup: Mon, Tue-Thu, Fri, Sat, Sun
-    var map = { 1: 0, 2: 1, 3: 1, 4: 1, 5: 2, 6: 3, 0: 4 };
-    var idx = map[day];
-    var rows = hours.querySelectorAll("tr");
-    if (idx != null && rows[idx] && !rows[idx].querySelector(".closed")) {
+    var rows = hours.querySelectorAll("tbody tr");
+    if (!rows.length) return;
+    // Open/close in minutes from midnight; close > 1440 would run past midnight into the next day.
+    var HRS = {
+      0: { o: 600, c: 900 },   // Sun 10:00 AM – 3:00 PM
+      1: null,                 // Mon closed
+      2: { o: 600, c: 1200 },  // Tue 10:00 AM – 8:00 PM
+      3: { o: 600, c: 1200 },  // Wed 10:00 AM – 8:00 PM
+      4: { o: 600, c: 1200 },  // Thu 10:00 AM – 8:00 PM
+      5: { o: 600, c: 1380 },  // Fri 10:00 AM – 11:00 PM
+      6: { o: 600, c: 1140 }   // Sat 10:00 AM – 7:00 PM
+    };
+    // Row order in markup: 0 Mon (closed), 1 Tue–Thu, 2 Fri, 3 Sat, 4 Sun
+    var ROW = { 1: 0, 2: 1, 3: 1, 4: 1, 5: 2, 6: 3, 0: 4 };
+    var d = new Date();
+    var day = d.getDay(); // 0 Sun .. 6 Sat
+    var now = d.getHours() * 60 + d.getMinutes();
+    var idx = null;
+    var t = HRS[day];
+    if (t && now >= t.o && now < Math.min(t.c, 1440)) idx = ROW[day]; // today's shift, up to midnight
+    if (idx == null) {
+      var yday = (day + 6) % 7;
+      var yt = HRS[yday];
+      if (yt && yt.c > 1440 && now < yt.c - 1440) idx = ROW[yday]; // still open from last night's late shift
+    }
+    if (idx == null) return; // closed right now → no highlight, no "Open now"
+    if (rows[idx] && !rows[idx].querySelector(".closed")) {
       rows[idx].classList.add("is-now");
     }
   })();

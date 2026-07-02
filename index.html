@@ -117,6 +117,8 @@
         <a href="https://fromtherestaurant.com/taqueria-any-lu/" target="_blank" rel="noopener" class="btn btn--red">Order Online</a>
       </div>
 
+      <button id="langToggle" class="lang-toggle" type="button" aria-label="Language / Idioma" title="English / Español"><span data-l="en">EN</span><span data-l="es">ES</span></button>
+
       <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="overlay">
         <span></span><span></span><span></span>
       </button>
@@ -145,7 +147,7 @@
     <!-- ============ HERO ============ -->
     <section class="hero" id="hero">
       <div class="hero__media" aria-hidden="true">
-        <img src="assets/birria.jpg" alt="" class="hero__img" id="heroImg" decoding="async" width="1800" height="2175" />
+        <img src="assets/birria.jpg" alt="" class="hero__img" id="heroImg" decoding="async" fetchpriority="high" width="1800" height="2175" />
         <div class="hero__scrim"></div>
       </div>
 
@@ -155,7 +157,7 @@
           <span class="hero__line" data-hero-line>Taqueria</span>
           <span class="hero__line hero__line--script" data-hero-line>Any Lu</span>
         </h1>
-        <p class="hero__tagline" data-reveal>Birria, cabeza &amp; the best Tacos de Asada in the Quad Cities — <em>with that signature red sauce.</em></p>
+        <p class="hero__tagline" data-reveal data-i18n="0">Birria, cabeza &amp; the best Tacos de Asada in the Quad Cities — <em>with that signature red sauce.</em></p>
         <div class="hero__cta" data-reveal>
           <a href="https://fromtherestaurant.com/taqueria-any-lu/" target="_blank" rel="noopener" class="btn btn--red btn--lg">Order Online</a>
           <a href="#menu" class="btn btn--ghost btn--lg">View the Menu</a>
@@ -173,16 +175,16 @@
       <div class="story__grid">
         <div class="story__text">
           <p class="kicker" data-reveal>Who We Are</p>
-          <h2 class="story__head" data-reveal>
+          <h2 class="story__head" data-reveal data-i18n="1">
             A family taqueria <em>on 15th Ave</em>, feeding the QC one taco at a time.
           </h2>
-          <p data-reveal>
+          <p data-reveal data-i18n="2">
             Taqueria Any Lu is a family-run neighborhood spot in East Moline, Illinois —
             no frills, no shortcuts, just honest Mexican street food. We're known across
             the Quad Cities for our <em>Tacos de Asada</em> and a house red sauce people
             drive across the river for.
           </p>
-          <p data-reveal>
+          <p data-reveal data-i18n="3">
             We're a birria and cabeza house at heart: slow-stewed, deeply seasoned, served
             the way it's meant to be. Whether it's a quick lunch, a late Friday-night taco run,
             or a Sunday <em>pozole</em>, there's a seat for you at our counter.
@@ -221,7 +223,7 @@
     <section class="sig" id="signatures">
       <div class="sig__intro">
         <p class="kicker" data-reveal>The Specialties</p>
-        <h2 class="section-head" data-reveal>The plates<br />people drive for.</h2>
+        <h2 class="section-head" data-reveal data-i18n="4">The plates<br />people drive for.</h2>
       </div>
 
       <!-- Row 1 -->
@@ -286,7 +288,7 @@
       <div class="menu__head">
         <p class="kicker" data-reveal>Real Food · Real Prices</p>
         <h2 class="section-head section-head--light" data-reveal>The Menu</h2>
-        <p class="menu__note" data-reveal>A snapshot of the favorites. The full menu — with all the birria, sides and drinks —
+        <p class="menu__note" data-reveal data-i18n="5">A snapshot of the favorites. The full menu — with all the birria, sides and drinks —
           lives on our online ordering page. Prices shown are confirmed; a few specialties are
           <em>market-priced &mdash; just ask</em>.</p>
 
@@ -331,7 +333,7 @@
             <p class="menu__hours-note">All tacos on warm corn tortillas, dressed the street way.</p>
           </div>
         </div>
-        <p class="menu__legend"><em class="m-tag">QC #1</em> Quad Cities favorite &nbsp;·&nbsp; <em class="m-tag">house</em> house specialty &nbsp;·&nbsp; <em class="m-tag">fave</em> customer favorite &nbsp;·&nbsp; <em>ask</em> market price</p>
+        <p class="menu__legend" data-i18n="6"><em class="m-tag">QC #1</em> Quad Cities favorite &nbsp;·&nbsp; <em class="m-tag">house</em> house specialty &nbsp;·&nbsp; <em class="m-tag">fave</em> customer favorite &nbsp;·&nbsp; <em>ask</em> market price</p>
       </div>
 
       <!-- PLATES & TORTAS -->
@@ -491,7 +493,7 @@
       <div class="visit__grid">
         <div class="visit__info">
           <p class="kicker" data-reveal>Visit Us</p>
-          <h2 class="section-head" data-reveal>Come grab<br />a few tacos.</h2>
+          <h2 class="section-head" data-reveal data-i18n="7">Come grab<br />a few tacos.</h2>
 
           <div class="visit__block" data-reveal>
             <h3>Address</h3>
@@ -541,8 +543,8 @@
   <footer class="footer">
     <div class="footer__grid">
       <div class="footer__brand">
-        <img src="assets/logo.png" alt="Taqueria Any Lu" class="footer__logo" width="64" height="64" loading="lazy" />
-        <p class="footer__tag">Family-run street tacos, birria &amp; cabeza.<br />East Moline, Illinois.</p>
+        <img src="assets/logo.png" alt="Taqueria Any Lu" class="footer__logo" width="64" height="64" loading="lazy" decoding="async" />
+        <p class="footer__tag" data-i18n="8">Family-run street tacos, birria &amp; cabeza.<br />East Moline, Illinois.</p>
       </div>
 
       <div class="footer__col">
@@ -590,5 +592,96 @@
 
   <!-- Visibility failsafe -->
   <script>setTimeout(function(){document.querySelectorAll(".reveal,[data-reveal]").forEach(function(e){e.classList.add("is-visible")});document.querySelectorAll("[data-hero-line],.hero__line,.hero__title .line>span").forEach(function(e){e.style.opacity="1";e.style.transform="none";e.style.visibility="visible"})},2200);</script>
+
+  <!-- ===== EN/ES language toggle ===== -->
+  <style id="i18n-style">
+    .lang-toggle{display:inline-flex;align-items:center;border:1.4px solid currentColor;border-radius:999px;overflow:hidden;background:transparent;cursor:pointer;padding:0;margin:0 .55rem 0 0;font-family:inherit;vertical-align:middle;opacity:.82;-webkit-tap-highlight-color:transparent;flex:0 0 auto}
+    .lang-toggle:hover{opacity:1}
+    .lang-toggle span{display:block;padding:.36em .56em;font-size:.68rem;font-weight:800;letter-spacing:.04em;color:currentColor;line-height:1;transition:background .15s,color .15s}
+    .lang-toggle span.on{background:#c5252c;color:#fff}
+    @media(max-width:600px){ .lang-toggle{margin-right:.5rem} .lang-toggle span{padding:.34em .48em;font-size:.66rem} }
+    html[lang="es"] .hours tr.is-now td::after{ content:" \00b7  Abierto ahora" !important; }
+  </style>
+  <script id="i18n-script">
+
+  (function(){
+    var TEXT = {"Story": "Nuestra Historia", "Specialties": "Especialidades", "Menu": "Menú", "Gallery": "Galería", "Visit": "Visítanos", "Order Online": "Ordena en línea", "Call (309) 721-2311": "Llama al (309) 721-2311", "View the Menu": "Ver el Menú", "Scroll": "Desliza", "Who We Are": "Quiénes Somos", "Meet the specialties &rarr;": "Conoce las especialidades →", "Our home on 15th Ave, East Moline": "Nuestra casa en la 15th Ave, East Moline", "Google rating": "Calificación en Google", "Guest reviews": "Reseñas de clientes", "Our specialty": "Nuestra especialidad", "Days a week": "Días a la semana", "The Specialties": "Las Especialidades", "Grilled steak on a soft corn tortilla, onion and cilantro, finished with our signature\n            red sauce — the taco the Quad Cities calls the best around. Served with lime and radish.": "Carne asada a la parrilla en tortilla de maíz suavecita, cebolla y cilantro, terminado con nuestra salsa roja de la casa — el taco que en las Quad Cities llaman el mejor de todos. Servido con limón y rábano.", "Our heart and soul — beef slow-stewed until it's spoon-tender, ladled into tacos with a deep,\n            rich consomé for dipping. Cabeza, too, for those who know. House specialties, made the real way.": "Nuestro corazón y alma — res guisada a fuego lento hasta quedar tan suave que se deshace, servida en tacos con un consomé profundo y sustancioso para remojar. También hay cabeza, para los que saben. Especialidades de la casa, hechas como es debido.", "A guajillo-dipped torta, griddled and stacked with tomato, grilled onion and jalapeño —\n            the cult favorite guests come back for again and again. Messy, bold, unforgettable.": "Una torta bañada en guajillo, dorada a la plancha y colmada de tomate, cebolla asada y jalapeño — el favorito de culto al que los clientes vuelven una y otra vez. Chorreado, atrevido, inolvidable.", "A bowl of deep-red pozole with tender hominy, served with crisp tostadas, shredded lettuce\n            and lime on the side. Comfort in a bowl — alongside al pastor, chorizo, elote and the rest of the spread.": "Un plato de pozole bien rojo con maíz pozolero suavecito, servido con tostadas crujientes, lechuga rallada y limón a un lado. Puro apapacho en un plato — junto con al pastor, chorizo, elote y todo lo demás.", "$3.45 each on the menu &rarr;": "$3.45 cada uno en el menú →", "See the menu &rarr;": "Mira el menú →", "A customer favorite &rarr;": "El favorito de los clientes →", "Explore the full menu &rarr;": "Explora el menú completo →", "Real Food · Real Prices": "Comida de Verdad · Precios de Verdad", "The Menu": "El Menú", "Plates &amp; Tortas": "Platillos y Tortas", "Street Eats": "Antojitos", "More Tacos": "Más Tacos", "Burritos &amp; Tortas": "Burritos y Tortas", "From the Pot": "De la Olla", "Grilled steak, onion, cilantro &amp; our signature red sauce": "Carne asada, cebolla, cilantro y nuestra salsa roja de la casa", "Marinated pork, onion &amp; cilantro": "Cerdo marinado, cebolla y cilantro", "Tender beef cabeza — a house specialty": "Cabeza de res suavecita — especialidad de la casa", "Slow-stewed beef with consomé for dipping": "Res guisada a fuego lento con consomé para remojar", "Mexican sausage, onion &amp; cilantro": "Chorizo mexicano, cebolla y cilantro", "All tacos on warm corn tortillas, dressed the street way.": "Todos los tacos en tortilla de maíz calientita, preparados al estilo callejero.", "Grilled steak, rice, beans &amp; fixings rolled up": "Carne asada, arroz, frijoles y sus complementos, todo enrollado", "Grilled steak Mexican sandwich, stacked tall": "Torta mexicana de carne asada, bien servida", "Grilled steak &amp; melted cheese on a flour tortilla": "Carne asada y queso fundido en tortilla de harina", "Add asada, pastor or chorizo to any plate.": "Agrega asada, pastor o chorizo a cualquier platillo.", "Guajillo-dipped torta, griddled &amp; loaded — a standout customer favorite": "Torta bañada en guajillo, dorada a la plancha y bien colmada — favorita indiscutible de los clientes", "Mexican street corn — crema, cheese, chile &amp; lime": "Elote callejero — crema, queso, chile y limón", "Red hominy soup with tostadas, lettuce &amp; lime": "Caldo rojo de maíz pozolero con tostadas, lechuga y limón", "Rich birria broth for dipping": "Sustancioso caldo de birria para remojar", "Daily pots — availability changes, so call ahead for the big ones.": "Ollas del día — la disponibilidad cambia, así que mejor llama antes para los platillos grandes.", "ask": "pregunta", "Call to Order": "Llama para Ordenar", "See Full Menu &amp; Order": "Ver Menú Completo y Ordenar", "On the Counter": "En el Mostrador", "A taste in pictures.": "Una probada en imágenes.", "Slow-stewed house specialties, made the real way every day.": "Especialidades de la casa guisadas a fuego lento, hechas como es debido todos los días.", "The plate the Quad Cities calls the best around — red sauce included.": "El platillo que en las Quad Cities llaman el mejor de la zona — con salsa roja incluida.", "Authentic Street Tacos": "Tacos Callejeros Auténticos", "Onion, cilantro, warm corn tortillas. No frills, all flavor.": "Cebolla, cilantro y tortillas de maíz calientitas. Sin lujos, puro sabor.", "Pickup &amp; Delivery": "Para Llevar y a Domicilio", "Order online for pickup, or get it on DoorDash &amp; Uber Eats.": "Ordena en línea para recoger, o pídelo por DoorDash y Uber Eats.", "Open Six Days": "Abierto Seis Días", "Tuesday through Sunday — and late on Friday nights.": "De martes a domingo — y hasta tarde los viernes.", "On 15th Ave": "En la 15th Ave", "635 15th Ave, East Moline — easy to find, easy to love.": "635 15th Ave, East Moline — fácil de encontrar, fácil de querer.", "Word of Mouth": "De Boca en Boca", "What the QC says.": "Lo que dice el QC.", "★★★★★ &nbsp;4.6 on Google · 90+ reviews": "★★★★★  4.6 en Google · más de 90 reseñas", "Yelp guest": "Cliente de Yelp", "· aggregated review": "· reseña agregada", "Verified diner": "Comensal verificado", "Reviewer from Chicago": "Reseñador de Chicago", "Visit Us": "Visítanos", "Address": "Dirección", "Order &amp; Contact": "Pedidos y Contacto", "Order online &rarr;": "Ordena en línea →", "Hours": "Horario", "Monday": "Lunes", "Tue&ndash;Thu": "Mar–Jue", "Friday": "Viernes", "Saturday": "Sábado", "Sunday": "Domingo", "Closed": "Cerrado", "Get Directions": "Cómo llegar", "Explore": "Explora", "Our Story": "Nuestra Historia", "Order &amp; Connect": "Pedidos y Redes", "Website": "Sitio web", "&copy; 2026 Taqueria Any Lu. All Rights Reserved.": "© 2026 Taqueria Any Lu. Todos los derechos reservados.", "Call": "Llamar", "Map": "Mapa", "Order": "Ordenar"};
+    var ATTR = {"Taqueria Any Lu home": "Inicio de Taqueria Any Lu", "Primary": "Principal", "Open menu": "Abrir menú", "Menu": "Menú", "Close menu": "Cerrar menú", "Mobile": "Móvil", "Scroll down": "Desplázate hacia abajo", "Menu sections": "Secciones del menú", "Previous": "Anterior", "Next": "Siguiente", "Why come in": "Por qué venir", "5 out of 5 stars": "5 de 5 estrellas", "Quick actions": "Acciones rápidas", "Map to Taqueria Any Lu, 635 15th Ave, East Moline, IL": "Mapa para llegar a Taqueria Any Lu, 635 15th Ave, East Moline, IL", "The red-brick storefront of Taqueria Any Lu on 15th Ave in East Moline, Illinois, with its blue awnings and butterfly logo": "La fachada de ladrillo rojo de Taqueria Any Lu en la 15th Ave de East Moline, Illinois, con sus toldos azules y su logo de mariposa", "Three Tacos de Asada — grilled steak street tacos with onion and cilantro, served with red and green salsa, lime and radish": "Tres Tacos de Asada — tacos callejeros de carne asada con cebolla y cilantro, servidos con salsa roja y verde, limón y rábano", "Birria tacos with rich red consomé for dipping": "Tacos de birria con un consomé rojo y sustancioso para remojar", "A Pambazo — a guajillo-dipped torta loaded with tomato, grilled onion and jalapeño": "Un Pambazo — torta bañada en guajillo y colmada de tomate, cebolla asada y jalapeño", "A bowl of red pozole with hominy, served with crisp tostadas, shredded lettuce and lime": "Un plato de pozole rojo con maíz pozolero, servido con tostadas crujientes, lechuga rallada y limón", "Tacos de Asada with onion, cilantro, lime and radish": "Tacos de Asada con cebolla, cilantro, limón y rábano", "Birria tacos with consomé for dipping": "Tacos de birria con consomé para remojar", "A loaded Pambazo torta with tomato and jalapeño": "Un Pambazo bien servido con tomate y jalapeño", "Red pozole with hominy, tostadas and lime": "Pozole rojo con maíz pozolero, tostadas y limón", "Carne asada street tacos with fresh garnishes": "Tacos callejeros de carne asada con guarniciones frescas", "House salsas and the signature red sauce": "Salsas de la casa y la salsa roja de la casa", "The red-brick Taqueria Any Lu storefront in East Moline": "La fachada de ladrillo rojo de Taqueria Any Lu en East Moline"};
+    var HTML = {"0": "Birria, cabeza y los mejores Tacos de Asada de las Quad Cities — <em>con esa salsa roja que es nuestro sello.</em>", "1": "Una taquería familiar <em>en la 15th Ave</em>, alimentando al QC taco a taco.", "2": "Taqueria Any Lu es un lugar familiar de barrio en East Moline, Illinois — sin lujos ni atajos, pura comida callejera mexicana honesta. En las Quad Cities nos conocen por nuestros <em>Tacos de Asada</em> y por una salsa roja de la casa por la que la gente cruza el río.", "3": "De corazón somos casa de birria y cabeza: guisado lento, bien sazonado y servido como debe ser. Ya sea un lunch rápido, una taqueada de viernes por la noche o un <em>pozole</em> dominguero, en nuestra barra siempre hay un lugar para ti.", "4": "Los platillos<br />por los que la gente maneja.", "5": "Una probadita de los favoritos. El menú completo — con toda la birria, guarniciones y bebidas — vive en nuestra página de pedidos en línea. Los precios mostrados están confirmados; algunas especialidades van a <em>precio de mercado — solo pregunta</em>.", "6": "<em class=\"m-tag\">QC #1</em> favorito de las Quad Cities &nbsp;·&nbsp; <em class=\"m-tag\">house</em> especialidad de la casa &nbsp;·&nbsp; <em class=\"m-tag\">fave</em> favorito de los clientes &nbsp;·&nbsp; <em>pregunta</em> precio de mercado", "7": "Ven por<br />unos taquitos.", "8": "Tacos callejeros de familia, birria y cabeza.<br />East Moline, Illinois."};
+    var KEY = "anylu_lang";
+    function dec(s){ try{ var e=document.createElement('textarea'); e.innerHTML=s; return e.value; }catch(_){ return String(s); } }
+    function norm(s){ return dec(String(s)).replace(/\s+/g,' ').trim(); }
+    var T={}, A={};
+    for(var k in TEXT){ if(TEXT.hasOwnProperty(k)){ var kk=norm(k); if(kk) T[kk]=TEXT[k]; } }
+    for(var k2 in ATTR){ if(ATTR.hasOwnProperty(k2)){ var na=norm(k2); if(na) A[na]=ATTR[k2]; } }
+    var lang='en';
+    try{
+      var up=new URLSearchParams(location.search).get('lang');
+      if(up==='es'||up==='en'){ lang=up; localStorage.setItem(KEY,up); }
+      else if(localStorage.getItem(KEY)==='es'){ lang='es'; }
+    }catch(_){ try{ if(localStorage.getItem(KEY)==='es') lang='es'; }catch(e){} }
+    var SKIP={SCRIPT:1,STYLE:1,NOSCRIPT:1,TEXTAREA:1,CODE:1};
+    var tnodes=[], anodes=[], hnodes=[];
+    var seen=(window.WeakSet)?new WeakSet():null;
+    var seenH=(window.WeakSet)?new WeakSet():null;
+    function nkey(v){ return v.replace(/\s+/g,' ').trim(); }
+    function scan(root){
+      if(!root||root.nodeType!==1) return;
+      var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false), n;
+      while(n=w.nextNode()){
+        var v=n.nodeValue; if(!v) continue; var key=nkey(v); if(!key) continue;
+        var p=n.parentNode; if(!p||SKIP[p.nodeName]) continue;
+        if(!T.hasOwnProperty(key)) continue;
+        if(seen){ if(seen.has(n)) continue; seen.add(n); }
+        tnodes.push({node:n,en:v,key:key});
+      }
+      var names=['placeholder','aria-label','title','alt'];
+      var els=root.querySelectorAll('[placeholder],[aria-label],[title],[alt]');
+      for(var i=0;i<els.length;i++){ var el=els[i];
+        for(var a=0;a<names.length;a++){ var nm=names[a]; if(!el.hasAttribute(nm)) continue;
+          var val=el.getAttribute(nm); var vk=val?nkey(val):''; if(!vk||!A.hasOwnProperty(vk)) continue;
+          anodes.push({el:el,attr:nm,en:val,key:vk});
+        }
+      }
+      var hs=root.querySelectorAll('[data-i18n]');
+      for(var h=0;h<hs.length;h++){ var he=hs[h];
+        if(seenH){ if(seenH.has(he)) continue; seenH.add(he); }
+        var id=he.getAttribute('data-i18n');
+        if(HTML.hasOwnProperty(id)) hnodes.push({el:he,en:he.innerHTML,k:id});
+      }
+    }
+    function repl(orig,es){ var m=orig.match(/^(\s*)([\s\S]*?)(\s*)$/); return m[1]+es+m[3]; }
+    function apply(){
+      for(var i=0;i<tnodes.length;i++){ var o=tnodes[i];
+        o.node.nodeValue=(lang==='es'&&T[o.key]!=null)?repl(o.en,T[o.key]):o.en; }
+      for(var j=0;j<anodes.length;j++){ var e=anodes[j];
+        e.el.setAttribute(e.attr,(lang==='es'&&A[e.key]!=null)?A[e.key]:e.en); }
+      for(var g=0;g<hnodes.length;g++){ var hn=hnodes[g];
+        var want=(lang==='es'&&HTML[hn.k]!=null)?HTML[hn.k]:hn.en;
+        if(hn.el.innerHTML!==want) hn.el.innerHTML=want; }
+      try{ document.documentElement.setAttribute('lang',lang); }catch(_){}
+      var b=document.getElementById('langToggle');
+      if(b){ var ss=b.querySelectorAll('[data-l]'); for(var q=0;q<ss.length;q++){ ss[q].classList.toggle('on',ss[q].getAttribute('data-l')===lang); } }
+    }
+    function setLang(l){ lang=(l==='es')?'es':'en'; try{localStorage.setItem(KEY,lang);}catch(_){}; apply(); }
+    function init(){
+      scan(document.body); apply();
+      var btn=document.getElementById('langToggle');
+      if(btn){ btn.addEventListener('click',function(ev){
+        var el=ev.target; while(el&&el!==btn&&!(el.getAttribute&&el.getAttribute('data-l'))) el=el.parentNode;
+        var l=(el&&el.getAttribute)?el.getAttribute('data-l'):null;
+        setLang(l?l:(lang==='es'?'en':'es'));
+      }); }
+      if(window.MutationObserver){
+        var pending=false;
+        var mo=new MutationObserver(function(){ if(pending) return; pending=true;
+          setTimeout(function(){ pending=false; var b0=tnodes.length+anodes.length+hnodes.length; scan(document.body); if(tnodes.length+anodes.length+hnodes.length!==b0) apply(); },160); });
+        mo.observe(document.body,{childList:true,subtree:true});
+      } else { setTimeout(function(){ scan(document.body); apply(); },1200); setTimeout(function(){ scan(document.body); apply(); },3000); }
+    }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+  })();
+
+  </script>
 </body>
 </html>
